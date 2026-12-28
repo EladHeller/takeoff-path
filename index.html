@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#86ddff">
+<title>על גלגלים</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🚲</text></svg>">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-mode="home">
+<canvas id="view"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v7a6 6 0 0 1-12 0zM11 15h2v5h-2zM7 20h10v2H7z"/><path d="M6 5H2q0 7 5 7M18 5h4q0 7-5 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1l3.4 7 7.6 1-5.5 5.4 1.4 7.6-6.9-3.6L5.1 22l1.4-7.6L1 9l7.6-1z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</defs></svg>
+<header>
+<div class="controls">
+<button id="sound" aria-label="צליל" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+<button id="pause" aria-label="השהיה"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+</div>
+<div class="pill" id="best"><svg><use href="#cup"/></svg>שיא <b id="record">0</b> מ׳</div>
+<div class="pill" id="stats"><b id="meters">0</b> מ׳ <i></i><svg><use href="#star"/></svg><b id="count">0</b></div>
+</header>
+<section id="intro">
+<h1><span>על</span><strong>גלגלים</strong></h1>
+<p>אספו כוכבים והתחמקו ממכשולים!</p>
+<button class="go" id="start" disabled><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z" stroke="white" stroke-linejoin="round" stroke-width="3"/></svg><span>טוען…</span></button>
+<div class="hint"><kbd><svg><use href="#arrow"/></svg></kbd><kbd><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg></kbd> חצים או החלקה לצדדים</div>
+</section>
+<div id="touch"><button aria-label="שמאלה" data-step="-1"><svg><use href="#arrow"/></svg></button><button aria-label="ימינה" data-step="1"><svg><use href="#arrow"/></svg></button></div>
+<div id="shade"><section id="panel">
+<h2></h2><p id="result"></p>
+<button class="go" id="resume"></button>
+<button id="home">חזרה למסך הראשי</button>
+</section></div>
+<script type="module" src="./main.js"></script>
+</body></html>
